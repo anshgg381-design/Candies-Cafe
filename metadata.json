@@ -1,0 +1,6 @@
+{
+  "name": "Candies at Bandra Reclamation",
+  "description": "Bohemian cafe with lush terraces and eclectic interiors in Bandra Reclamation, Mumbai, serving fresh sandwiches, quiches, decorated cupcakes, pastries, and light global bites since morning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

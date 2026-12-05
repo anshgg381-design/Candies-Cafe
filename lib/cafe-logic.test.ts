@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { MASONRY_GALLERY_ITEMS, MENU_ITEMS } from './cafe-data';
+import {
+  filterGalleryItems,
+  filterMenuItems,
+  getMumbaiOpenStatus,
+  getNextBouncingFoodIndex,
+  validateGiftBoxOrder,
+} from './cafe-logic';
+
+test('getMumbaiOpenStatus returns open during Bandra afternoon hours', () => {
+  const wedAfternoonUtc = new Date(Date.UTC(2026, 11, 9, 8, 30, 0));
+  const status = getMumbaiOpenStatus(wedAfternoonUtc);
+  assert.equal(status.state, 'open');
+  assert.match(status.tickerText, /OPEN NOW UNTIL 10:00 PM/);
+});
+
+test('getMumbaiOpenStatus returns closing-soon within final hour on Friday', () => {
+  const friLateUtc = new Date(Date.UTC(2026, 11, 11, 16, 30, 0));
+  const status = getMumbaiOpenStatus(friLateUtc);
+  assert.equal(status.state, 'closing-soon');
+  assert.match(status.tickerText, /10:30 PM/);
+});
+
+test('getMumbaiOpenStatus marks Mondays closed', () => {
+  const monNoonUtc = new Date(Date.UTC(2026, 11, 7, 6, 30, 0));
+  const status = getMumbaiOpenStatus(monNoonUtc);
+  assert.equal(status.state, 'closed');
+  assert.match(status.tickerText, /CLOSED MONDAYS/);
+});
+
+test('filterMenuItems filters by category, veg flag, and search text', () => {
+  const quicheVeg = filterMenuItems(MENU_ITEMS, {
+    category: 'quiches-salads',
+    vegOnly: true,
+    query: 'quiche',
+  });
+  assert.equal(quicheVeg.length, 1);
+  assert.equal(quicheVeg[0].name, 'SPINACH & MUSHROOM QUICHE (LARGE)');
+});
+
+test('filterGalleryItems returns all items or filters cleanly by interior, terrace, or food', () => {
+  assert.equal(filterGalleryItems(MASONRY_GALLERY_ITEMS, 'all').length, MASONRY_GALLERY_ITEMS.length);
+  const terraces = filterGalleryItems(MASONRY_GALLERY_ITEMS, 'terrace');
+  assert.ok(terraces.length >= 2);
+  assert.ok(terraces.every((item) => item.category === 'terrace'));
+  const foods = filterGalleryItems(MASONRY_GALLERY_ITEMS, 'food');
+  assert.ok(foods.length >= 4);
+  assert.ok(foods.every((item) => item.category === 'food'));
+});
+
+test('getNextBouncingFoodIndex cycles through food badges and wraps cleanly', () => {
+  assert.equal(getNextBouncingFoodIndex(0, 5), 1);
+  assert.equal(getNextBouncingFoodIndex(4, 5), 0);
+  assert.equal(getNextBouncingFoodIndex(0, 0), 0);
+});
+
+test('validateGiftBoxOrder rejects empty inputs and accepts valid details', () => {
+  const bad = validateGiftBoxOrder({
+    senderName: '',
+    recipientName: 'A',
+    phone: '123',
+    boxTier: 'cupcake-6',
+    note: '',
+  });
+  assert.equal(bad.valid, false);
+  assert.ok(bad.errors.senderName);
+  assert.ok(bad.errors.recipientName);
+  assert.ok(bad.errors.phone);
+
+  const good = validateGiftBoxOrder({
+    senderName: 'Aarav',
+    recipientName: 'Sana',
+    phone: '+91 98204 26296',
+    boxTier: 'bakery-classic',
+    note: 'Happy Birthday!',
+  });
+  assert.equal(good.valid, true);
+  assert.equal(good.referenceCode, 'CND-AAR6296');
+});
