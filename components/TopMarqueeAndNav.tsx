@@ -7,12 +7,20 @@ import { BUSINESS_INFO } from '@/lib/cafe-data';
 import { getMumbaiOpenStatus, OpenStatus } from '@/lib/cafe-logic';
 import { CandiesEmblem } from './CafeIllustrations';
 
-export default function TopMarqueeAndNav() {
+interface TopMarqueeAndNavProps {
+  onOpenFindUs: () => void;
+}
+
+export default function TopMarqueeAndNav({ onOpenFindUs }: TopMarqueeAndNavProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [status, setStatus] = useState<OpenStatus>({
     state: 'open',
+    badgeLabel: 'OPEN NOW',
     tickerText: 'OPEN DAILY FROM 8:30 AM · FRESH CUPCAKES, QUICHES & TERRACE SEATING',
     shortLabel: 'Opens 8:30 AM',
+    todayHours: '8:30 AM – 10:00 PM',
+    detailLabel: 'Open until 10:00 PM',
+    istTimeFormatted: 'Mumbai IST',
   });
 
   useEffect(() => {
@@ -29,10 +37,9 @@ export default function TopMarqueeAndNav() {
 
   const navItems = [
     { label: 'ABOUT US,', href: '#about', external: false },
-    { label: 'MENU,', href: '#menu', external: false },
     { label: 'GALLERY,', href: '#gallery', external: false },
+    { label: 'MENU,', href: '#menu', external: false },
     { label: 'CONTACT,', href: '#contact', external: false },
-    { label: 'DIRECTIONS', href: BUSINESS_INFO.mapsUrl, external: true },
   ];
 
   return (
@@ -86,6 +93,13 @@ export default function TopMarqueeAndNav() {
                 {item.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={onOpenFindUs}
+              className="rounded-full border border-[#E8D538] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.05em] text-[#E8D538] transition-colors duration-200 hover:bg-[#E8D538] hover:text-[#67242B] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D538]"
+            >
+              FIND US ON
+            </button>
           </nav>
 
           {/* Mobile Menu Toggle Button */}
@@ -124,6 +138,16 @@ export default function TopMarqueeAndNav() {
                   {item.label.replace(',', '')}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenFindUs();
+                }}
+                className="mt-1 self-start rounded-full border border-[#E8D538] px-5 py-2 text-xs font-bold uppercase tracking-[0.06em] text-[#E8D538] hover:bg-[#E8D538] hover:text-[#67242B] transition-colors cursor-pointer"
+              >
+                FIND US ON
+              </button>
               <p className="pt-3 border-t border-white/15 text-xs tracking-wide uppercase text-[#F2F2F2]/75">
                 {BUSINESS_INFO.addressLine1} · {status.shortLabel}
               </p>

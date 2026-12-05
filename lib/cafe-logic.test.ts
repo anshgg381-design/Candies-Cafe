@@ -6,6 +6,7 @@ import {
   filterMenuItems,
   getMumbaiOpenStatus,
   getNextBouncingFoodIndex,
+  resolveCursorVariant,
   validateGiftBoxOrder,
 } from './cafe-logic';
 
@@ -13,6 +14,9 @@ test('getMumbaiOpenStatus returns open during Bandra afternoon hours', () => {
   const wedAfternoonUtc = new Date(Date.UTC(2026, 11, 9, 8, 30, 0));
   const status = getMumbaiOpenStatus(wedAfternoonUtc);
   assert.equal(status.state, 'open');
+  assert.equal(status.badgeLabel, 'OPEN NOW');
+  assert.equal(status.todayHours, '8:30 AM – 10:00 PM');
+  assert.equal(status.istTimeFormatted, '2:00 PM IST');
   assert.match(status.tickerText, /OPEN NOW UNTIL 10:00 PM/);
 });
 
@@ -20,6 +24,9 @@ test('getMumbaiOpenStatus returns closing-soon within final hour on Friday', () 
   const friLateUtc = new Date(Date.UTC(2026, 11, 11, 16, 30, 0));
   const status = getMumbaiOpenStatus(friLateUtc);
   assert.equal(status.state, 'closing-soon');
+  assert.equal(status.badgeLabel, 'CLOSING SOON');
+  assert.equal(status.todayHours, '8:30 AM – 10:30 PM');
+  assert.equal(status.istTimeFormatted, '10:00 PM IST');
   assert.match(status.tickerText, /10:30 PM/);
 });
 
@@ -27,6 +34,8 @@ test('getMumbaiOpenStatus marks Mondays closed', () => {
   const monNoonUtc = new Date(Date.UTC(2026, 11, 7, 6, 30, 0));
   const status = getMumbaiOpenStatus(monNoonUtc);
   assert.equal(status.state, 'closed');
+  assert.equal(status.badgeLabel, 'CLOSED');
+  assert.equal(status.todayHours, 'Closed Mondays');
   assert.match(status.tickerText, /CLOSED MONDAYS/);
 });
 
@@ -54,6 +63,13 @@ test('getNextBouncingFoodIndex cycles through food badges and wraps cleanly', ()
   assert.equal(getNextBouncingFoodIndex(0, 5), 1);
   assert.equal(getNextBouncingFoodIndex(4, 5), 0);
   assert.equal(getNextBouncingFoodIndex(0, 0), 0);
+});
+
+test('resolveCursorVariant prioritizes text, then media view, then interactive pointer', () => {
+  assert.equal(resolveCursorVariant({ isTextInput: true, isMediaCard: true, isInteractive: true }), 'text');
+  assert.equal(resolveCursorVariant({ isTextInput: false, isMediaCard: true, isInteractive: true }), 'view');
+  assert.equal(resolveCursorVariant({ isTextInput: false, isMediaCard: false, isInteractive: true }), 'pointer');
+  assert.equal(resolveCursorVariant({ isTextInput: false, isMediaCard: false, isInteractive: false }), 'default');
 });
 
 test('validateGiftBoxOrder rejects empty inputs and accepts valid details', () => {

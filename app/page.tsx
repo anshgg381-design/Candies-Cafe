@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import AboutSection from '@/components/AboutSection';
 import BouncingFoodLoader from '@/components/BouncingFoodLoader';
+import CustomCursor from '@/components/CustomCursor';
+import FindUsOnModal from '@/components/FindUsOnModal';
 import FooterSection from '@/components/FooterSection';
 import GallerySection from '@/components/GallerySection';
 import GiftVoucherModal from '@/components/GiftVoucherModal';
@@ -16,23 +18,29 @@ import TopMarqueeAndNav from '@/components/TopMarqueeAndNav';
 
 export default function HomePage() {
   const [giftModalOpen, setGiftModalOpen] = useState(false);
+  const [findUsOpen, setFindUsOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#F2F2F2] text-[#67242B]">
+      <CustomCursor />
       <BouncingFoodLoader />
-      <TopMarqueeAndNav />
+      <TopMarqueeAndNav onOpenFindUs={() => setFindUsOpen(true)} />
       <main>
-        <HeroSection />
+        <HeroSection onOpenFindUs={() => setFindUsOpen(true)} />
         <AboutSection />
         <ShowcaseStrip onOpenGiftModal={() => setGiftModalOpen(true)} />
-        <MenuSection />
         <GallerySection />
+        <MenuSection />
         <ReviewsSection />
         <InstagramSection />
         <RedCtaBanner />
       </main>
-      <FooterSection onOpenGiftModal={() => setGiftModalOpen(true)} />
+      <FooterSection
+        onOpenGiftModal={() => setGiftModalOpen(true)}
+        onOpenFindUs={() => setFindUsOpen(true)}
+      />
       <GiftVoucherModal open={giftModalOpen} onClose={() => setGiftModalOpen(false)} />
+      <FindUsOnModal open={findUsOpen} onClose={() => setFindUsOpen(false)} />
     </div>
   );
 }

@@ -1,8 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BUSINESS_INFO } from '@/lib/cafe-data';
+import { getMumbaiOpenStatus, OpenStatus } from '@/lib/cafe-logic';
 import {
   BotanicalLeafSketch,
   ClubSandwichSketch,
@@ -11,7 +13,49 @@ import {
   QuicheSliceSketch,
 } from './CafeIllustrations';
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  onOpenFindUs: () => void;
+}
+
+export default function HeroSection({ onOpenFindUs }: HeroSectionProps) {
+  const [openStatus, setOpenStatus] = useState<OpenStatus>({
+    state: 'open',
+    badgeLabel: 'OPEN NOW',
+    tickerText: 'OPEN DAILY FROM 8:30 AM · FRESH CUPCAKES, QUICHES & TERRACE SEATING',
+    shortLabel: 'Opens 8:30 AM',
+    todayHours: '8:30 AM – 10:00 PM',
+    detailLabel: 'Open until 10:00 PM',
+    istTimeFormatted: 'Mumbai IST',
+  });
+
+  useEffect(() => {
+    const sync = () => setOpenStatus(getMumbaiOpenStatus(new Date()));
+    const initialTimer = setTimeout(sync, 0);
+    const interval = setInterval(sync, 30_000);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
+  }, []);
+
+  const statusTone =
+    openStatus.state === 'open'
+      ? {
+          barBorder: 'border-[#4ADE80]/35',
+          badgeBg: 'bg-[#166534]/50 text-[#86EFAC]',
+          accentText: 'text-[#86EFAC]',
+        }
+      : openStatus.state === 'closing-soon'
+        ? {
+            barBorder: 'border-[#E8D538]/45',
+            badgeBg: 'bg-[#E8D538]/20 text-[#E8D538]',
+            accentText: 'text-[#E8D538]',
+          }
+        : {
+            barBorder: 'border-[#FC3845]/45',
+            badgeBg: 'bg-[#FC3845]/20 text-[#FF8C94]',
+            accentText: 'text-[#FF8C94]',
+          };
   return (
     <section
       id="top"
@@ -108,6 +152,40 @@ export default function HeroSection() {
           BOHEMIAN TERRACES, LUSH PLANTERS, AND FRESH COUNTER BAKES EVERY MORNING. DROP BY BANDRA
           RECLAMATION FOR SANDWICHES, QUICHES, AND COLORFUL CUPCAKES.
         </motion.p>
+
+        {/* Live Open / Closed Status Bar (syncs automatically with Mumbai IST cafe hours) */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          data-testid="hero-open-status-bar"
+          data-status={openStatus.state}
+          role="status"
+          aria-live="polite"
+          className={`mt-7 sm:mt-8 w-full max-w-[660px] rounded-2xl sm:rounded-full bg-[#531B21]/92 border ${statusTone.barBorder} px-4 sm:px-6 py-3 shadow-[0_10px_28px_rgba(32,8,11,0.28)]`}
+        >
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-[11px] sm:text-[12px] uppercase tracking-[0.06em]">
+            <div className="flex items-center gap-2.5">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bold ${statusTone.badgeBg}`}
+              >
+                <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{openStatus.badgeLabel}</span>
+              </span>
+              <span className="font-semibold text-[#F2F2F2]">{openStatus.detailLabel}</span>
+            </div>
+
+            <div className="flex items-center gap-2.5 text-[#F2F2F2]/75 tabular-nums">
+              <span>TODAY: {openStatus.todayHours}</span>
+              <span aria-hidden="true" className="opacity-45">
+                ·
+              </span>
+              <span className={`font-bold ${statusTone.accentText}`}>
+                {openStatus.istTimeFormatted}
+              </span>
+            </div>
+          </div>
+        </motion.div>
       </div>
 
       {/* Bottom Hero Anchor Row (3 zones matching rumbekeplatse.be: Address | 2 Oval CTAs | Rating/Est.) */}
@@ -131,22 +209,30 @@ export default function HeroSection() {
         </div>
 
         {/* Center: Signature Wide Geometric Oval Buttons */}
-        <div className="order-1 md:order-2 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+        <div className="order-1 md:order-2 flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-center justify-center gap-3.5 sm:gap-4">
           <a
             href={BUSINESS_INFO.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-w-[235px] sm:min-w-[250px] items-center justify-center rounded-[50%] border border-[#FC3845] px-10 py-6 text-[13px] font-semibold uppercase tracking-[0.04em] text-[#FC3845] transition-all duration-200 hover:bg-[#FC3845] hover:text-[#F2F2F2] hover:scale-[1.03] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D538]"
+            className="group inline-flex min-w-[210px] items-center justify-center rounded-[50%] border border-[#FC3845] px-8 py-5 text-[13px] font-semibold uppercase tracking-[0.04em] text-[#FC3845] transition-all duration-200 hover:bg-[#FC3845] hover:text-[#F2F2F2] hover:scale-[1.03] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D538]"
           >
             GET DIRECTIONS
           </a>
 
           <a
             href="#menu"
-            className="group inline-flex min-w-[235px] sm:min-w-[250px] items-center justify-center rounded-[50%] bg-[#F2F2F2] border border-[#F2F2F2] px-10 py-6 text-[13px] font-semibold uppercase tracking-[0.04em] text-[#67242B] transition-all duration-200 hover:bg-[#FC3845] hover:border-[#FC3845] hover:text-[#F2F2F2] hover:scale-[1.03] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D538]"
+            className="group inline-flex min-w-[210px] items-center justify-center rounded-[50%] bg-[#F2F2F2] border border-[#F2F2F2] px-8 py-5 text-[13px] font-semibold uppercase tracking-[0.04em] text-[#67242B] transition-all duration-200 hover:bg-[#FC3845] hover:border-[#FC3845] hover:text-[#F2F2F2] hover:scale-[1.03] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D538]"
           >
             VIEW THE MENU
           </a>
+
+          <button
+            type="button"
+            onClick={onOpenFindUs}
+            className="group inline-flex min-w-[210px] items-center justify-center rounded-[50%] border border-[#E8D538] px-8 py-5 text-[13px] font-semibold uppercase tracking-[0.04em] text-[#E8D538] transition-all duration-200 hover:bg-[#E8D538] hover:text-[#67242B] hover:scale-[1.03] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D538]"
+          >
+            FIND US ON
+          </button>
         </div>
 
         {/* Right: Rating & Heritage Stamp (Desktop) */}

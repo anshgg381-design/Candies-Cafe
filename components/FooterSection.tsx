@@ -5,9 +5,10 @@ import { BUSINESS_INFO } from '@/lib/cafe-data';
 
 interface FooterSectionProps {
   onOpenGiftModal: () => void;
+  onOpenFindUs: () => void;
 }
 
-export default function FooterSection({ onOpenGiftModal }: FooterSectionProps) {
+export default function FooterSection({ onOpenGiftModal, onOpenFindUs }: FooterSectionProps) {
   return (
     <footer
       id="contact"
@@ -26,13 +27,13 @@ export default function FooterSection({ onOpenGiftModal }: FooterSectionProps) {
                 </a>
               </li>
               <li>
-                <a href="#menu" className="hover:text-[#FC3845] transition-colors">
-                  MENU
+                <a href="#gallery" className="hover:text-[#FC3845] transition-colors">
+                  GALLERY
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-[#FC3845] transition-colors">
-                  GALLERY
+                <a href="#menu" className="hover:text-[#FC3845] transition-colors">
+                  MENU
                 </a>
               </li>
               <li>
@@ -54,6 +55,15 @@ export default function FooterSection({ onOpenGiftModal }: FooterSectionProps) {
                 >
                   DIRECTIONS
                 </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenFindUs}
+                  className="hover:text-[#FC3845] transition-colors uppercase cursor-pointer text-left"
+                >
+                  FIND US ON
+                </button>
               </li>
               <li>
                 <button
@@ -89,7 +99,17 @@ export default function FooterSection({ onOpenGiftModal }: FooterSectionProps) {
                     rel="noopener noreferrer"
                     className="hover:text-[#FC3845] transition-colors"
                   >
-                    ZOMATO
+                    ZOMATO (ORDER)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={BUSINESS_INFO.swiggyDineoutUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#FC3845] transition-colors"
+                  >
+                    SWIGGY (RESERVE)
                   </a>
                 </li>
                 <li>

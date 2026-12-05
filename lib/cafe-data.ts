@@ -82,6 +82,7 @@ export const BUSINESS_INFO = {
   instagramUrl: 'https://www.instagram.com/candiescafe/?hl=en',
   instagramHandle: '@candiescafe',
   zomatoUrl: 'https://www.zomato.com/mumbai/candies-reclamation-bandra-west',
+  swiggyDineoutUrl: 'https://www.swiggy.com/restaurants/mumbai/bandra-west/candies-21502/dineout',
   phoneDisplay: '+91 22 2642 3512',
   phoneHref: 'tel:+912226423512',
   email: 'marketing@candiescafe.in',
@@ -95,6 +96,39 @@ export const BUSINESS_INFO = {
     { days: 'FRI – SAT', hours: '8:30 AM – 10:30 PM', closed: false },
   ],
 };
+
+export interface FindUsPlatform {
+  id: 'zomato' | 'swiggy';
+  name: string;
+  purpose: string;
+  ctaLabel: string;
+  description: string;
+  href: string;
+  accentColor: string;
+}
+
+export const FIND_US_PLATFORMS: FindUsPlatform[] = [
+  {
+    id: 'zomato',
+    name: 'Zomato',
+    purpose: 'For Order',
+    ctaLabel: 'Order on Zomato',
+    description:
+      'Order fresh sandwiches, mushroom quiche, macaroni salad, and decorated cupcakes straight to your door.',
+    href: 'https://www.zomato.com/mumbai/candies-reclamation-bandra-west',
+    accentColor: '#E23744',
+  },
+  {
+    id: 'swiggy',
+    name: 'Swiggy',
+    purpose: 'For Reservation',
+    ctaLabel: 'Reserve on Swiggy Dineout',
+    description:
+      'Book your table at Candies Bandra Reclamation ahead of time through Swiggy Dineout.',
+    href: 'https://www.swiggy.com/restaurants/mumbai/bandra-west/candies-21502/dineout',
+    accentColor: '#FC8019',
+  },
+];
 
 export const MONTHLY_SPECIAL = {
   eyebrow: 'Bake of the month',
