@@ -41,7 +41,7 @@ export default function CustomCursor() {
         target.closest('input, textarea, [contenteditable="true"], select')
       );
       const isMediaCard = Boolean(
-        target.closest('#gallery figure button, #instagram article button')
+        target.closest('#gallery figure button, #instagram article button, [data-cursor="view"]')
       );
       const isInteractive = Boolean(
         target.closest('a, button, [role="button"], [role="tab"], label')
