@@ -1,75 +1,3 @@
-export type MenuCategoryId =
-  | 'sandwiches'
-  | 'quiches-salads'
-  | 'cupcakes-pastries'
-  | 'warm-bites'
-  | 'drinks';
-
-export interface MenuItem {
-  id: string;
-  name: string;
-  price: number;
-  priceLabel: string;
-  category: MenuCategoryId;
-  note?: string;
-  veg?: boolean;
-  popular?: boolean;
-}
-
-export interface MenuCategory {
-  id: MenuCategoryId;
-  title: string;
-  column: 'left' | 'right';
-  iconType: 'sandwich' | 'quiche' | 'cupcake' | 'plate' | 'drink';
-}
-
-export interface GalleryPhoto {
-  id: string;
-  src: string;
-  alt: string;
-  caption: string;
-  tilt: number;
-}
-
-export interface GuestReview {
-  id: string;
-  author: string;
-  rating: number;
-  text: string;
-  context: string;
-}
-
-export type MasonryCategory = 'all' | 'interior' | 'terrace' | 'food';
-
-export interface MasonryGalleryItem {
-  id: string;
-  src: string;
-  alt: string;
-  title: string;
-  subtitle: string;
-  category: Exclude<MasonryCategory, 'all'>;
-  aspectClass: string;
-}
-
-export interface InstagramPost {
-  id: string;
-  image: string;
-  alt: string;
-  caption: string;
-  likes: string;
-  comments: string;
-  timestamp: string;
-  permalink: string;
-  tag: string;
-}
-
-export interface LoaderFoodBadge {
-  id: string;
-  src: string;
-  label: string;
-  ringColor: string;
-}
-
 export const BUSINESS_INFO = {
   name: 'Candies',
   fullName: 'Candies at Bandra Reclamation',
@@ -77,7 +5,8 @@ export const BUSINESS_INFO = {
   city: 'Bandra West, Mumbai',
   addressLine1: 'ONGC COMPLEX, BANDRA RECLAMATION',
   addressLine2: 'NEAR LILAVATI HOSPITAL, BANDRA WEST',
-  fullAddress: 'Near Lilavati Hospital, ONGC Complex, Bandra Reclamation, Bandra West, Mumbai 400050',
+  fullAddress:
+    'Near Lilavati Hospital, ONGC Complex, Bandra Reclamation, Bandra West, Mumbai 400050',
   mapsUrl: 'https://share.google/mwSzBrnqNGylHDZc6',
   instagramUrl: 'https://www.instagram.com/candiescafe/?hl=en',
   instagramHandle: '@candiescafe',
@@ -97,17 +26,7 @@ export const BUSINESS_INFO = {
   ],
 };
 
-export interface FindUsPlatform {
-  id: 'zomato' | 'swiggy';
-  name: string;
-  purpose: string;
-  ctaLabel: string;
-  description: string;
-  href: string;
-  accentColor: string;
-}
-
-export const FIND_US_PLATFORMS: FindUsPlatform[] = [
+export const FIND_US_PLATFORMS = [
   {
     id: 'zomato',
     name: 'Zomato',
@@ -139,15 +58,15 @@ export const MONTHLY_SPECIAL = {
   priceLabel: '₹ 200',
 };
 
-export const MENU_CATEGORIES: MenuCategory[] = [
-  { id: 'sandwiches', title: 'Sandwiches & Croissants', column: 'left', iconType: 'sandwich' },
-  { id: 'warm-bites', title: 'Warm Bites & Mini Meals', column: 'left', iconType: 'plate' },
-  { id: 'cupcakes-pastries', title: 'Cupcakes & Pastries', column: 'right', iconType: 'cupcake' },
-  { id: 'quiches-salads', title: 'Quiches, Puffs & Salads', column: 'right', iconType: 'quiche' },
-  { id: 'drinks', title: 'Coffee & Coolers', column: 'right', iconType: 'drink' },
+export const MENU_CATEGORIES = [
+  { id: 'sandwiches', title: 'Sandwiches & Croissants', shortLabel: 'Sandwiches', column: 'left', iconType: 'sandwich' },
+  { id: 'warm-bites', title: 'Warm Bites & Mini Meals', shortLabel: 'Warm Bites', column: 'left', iconType: 'plate' },
+  { id: 'cupcakes-pastries', title: 'Cupcakes & Pastries', shortLabel: 'Cupcakes & Pastries', column: 'right', iconType: 'cupcake' },
+  { id: 'quiches-salads', title: 'Quiches, Puffs & Salads', shortLabel: 'Quiches & Salads', column: 'right', iconType: 'quiche' },
+  { id: 'drinks', title: 'Coffee & Coolers', shortLabel: 'Drinks', column: 'right', iconType: 'drink' },
 ];
 
-export const MENU_ITEMS: MenuItem[] = [
+export const MENU_ITEMS = [
   // Sandwiches & Croissants
   { id: 'sw-1', name: 'CHICKEN JUNGLI SANDWICH (2 PC)', price: 100, priceLabel: '₹ 100', category: 'sandwiches', popular: true },
   { id: 'sw-2', name: 'AMERICAN CLUB SANDWICH', price: 100, priceLabel: '₹ 100', category: 'sandwiches', popular: true },
@@ -207,52 +126,73 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'dr-8', name: 'FRESH LIME SODA', price: 150, priceLabel: '₹ 150', category: 'drinks', veg: true },
 ];
 
-export const GALLERY_PHOTOS: GalleryPhoto[] = [
+export const ABOUT_PHOTOS = [
+  {
+    id: 'about-bakery-counter',
+    src: 'assets/images/cafe/bakery-counter.jpg',
+    alt: 'Candies at Bandra Reclamation glass bakery counter with the red Candies script sign',
+    title: 'The Red-Sign Bakery Counter',
+    subtitle: 'Self-Service Line · Since Morning 8:30 AM',
+    description:
+      'Tiered glass showcases stocked fresh each morning beneath the iconic red Candies script awning at Bandra Reclamation.',
+  },
+  {
+    id: 'about-character-cupcakes',
+    src: 'assets/images/cafe/decorated-cupcakes.jpg',
+    alt: 'Colorful hand-decorated character cupcakes at Candies Bandra Reclamation',
+    title: 'Character Cupcakes',
+    subtitle: 'Signature Bakery Bakes · Bandra West',
+    description:
+      'Playful hand-frosted sharks, owls, penguins, and colourful buttercream toppers that Bandra regulars line up for every day.',
+  },
+];
+
+export const GALLERY_PHOTOS = [
   {
     id: 'g-1',
-    src: '/images/cafe/decorated-cupcakes.jpg',
+    src: 'assets/images/cafe/decorated-cupcakes.jpg',
     alt: 'Colorful hand-decorated character cupcakes on display at Candies Bandra Reclamation',
     caption: 'Playful Frosted Cupcakes',
     tilt: -3.5,
   },
   {
     id: 'g-2',
-    src: '/images/cafe/garden-walkway.jpg',
+    src: 'assets/images/cafe/garden-walkway.jpg',
     alt: 'Sun-dappled leafy courtyard walkway with hanging planters at Candies Bandra',
     caption: 'Breezy Bandra Courtyards',
     tilt: 3,
   },
   {
     id: 'g-3',
-    src: '/images/cafe/petit-fours.jpg',
+    src: 'assets/images/cafe/petit-fours.jpg',
     alt: 'Strawberry petit fours and Swiss cream rolls at the bakery counter',
     caption: 'Morning Bakery Cases',
     tilt: -2.5,
   },
   {
     id: 'g-4',
-    src: '/images/cafe/moroccan-lamps.jpg',
+    src: 'assets/images/cafe/moroccan-lamps.jpg',
     alt: 'Eclectic cafe dining room lit by colorful stained-glass Moroccan lanterns',
     caption: 'Warm Lantern Corners',
     tilt: 3.5,
   },
   {
     id: 'g-5',
-    src: '/images/cafe/reclamation-exterior.jpg',
+    src: 'assets/images/cafe/reclamation-exterior.jpg',
     alt: 'Candies at Bandra Reclamation entrance framed by lush green plants and planters',
     caption: 'Leafy Reclamation Entrance',
     tilt: -3,
   },
   {
     id: 'g-6',
-    src: '/images/cafe/jazz-counter.jpg',
+    src: 'assets/images/cafe/jazz-counter.jpg',
     alt: 'Jazz mural wall and glass dessert display with iconic red Candies script sign',
     caption: 'Self-Service Counter Buzz',
     tilt: 2.5,
   },
 ];
 
-export const GUEST_REVIEWS: GuestReview[] = [
+export const GUEST_REVIEWS = [
   {
     id: 'rev-1',
     author: 'RHEA FERNANDES',
@@ -290,103 +230,103 @@ export const GUEST_REVIEWS: GuestReview[] = [
   },
 ];
 
-export const MASONRY_GALLERY_ITEMS: MasonryGalleryItem[] = [
+export const MASONRY_GALLERY_ITEMS = [
   {
     id: 'mg-1',
-    src: '/images/cafe/decorated-cupcakes.jpg',
+    src: 'assets/images/cafe/decorated-cupcakes.jpg',
     alt: 'Colorful hand-decorated character cupcakes at Candies Bandra Reclamation',
     title: 'Character Cupcakes',
     subtitle: 'Signature Food · Bakery Case',
     category: 'food',
-    aspectClass: 'aspect-[3/4]',
+    aspectClass: 'aspect-3-4',
   },
   {
     id: 'mg-2',
-    src: '/images/cafe/reclamation-exterior.jpg',
+    src: 'assets/images/cafe/reclamation-exterior.jpg',
     alt: 'Candies Bandra Reclamation storefront framed by lush green planters at ONGC Complex',
     title: 'Planter-Lined Entrance',
     subtitle: 'Terrace Views · ONGC Complex',
     category: 'terrace',
-    aspectClass: 'aspect-[4/3]',
+    aspectClass: 'aspect-4-3',
   },
   {
     id: 'mg-3',
-    src: '/images/cafe/moroccan-lamps.jpg',
+    src: 'assets/images/cafe/moroccan-lamps.jpg',
     alt: 'Bohemian cafe interior illuminated by colorful stained-glass Moroccan lamps',
     title: 'Stained-Glass Lantern Room',
     subtitle: 'Cafe Interior · Eclectic Seating',
     category: 'interior',
-    aspectClass: 'aspect-[4/3]',
+    aspectClass: 'aspect-4-3',
   },
   {
     id: 'mg-4',
-    src: '/images/cafe/petit-fours.jpg',
+    src: 'assets/images/cafe/petit-fours.jpg',
     alt: 'Strawberry petit fours and cream-filled Swiss rolls at the pastry counter',
     title: 'Petit Fours & Cream Rolls',
     subtitle: 'Signature Food · Fresh Morning Tray',
     category: 'food',
-    aspectClass: 'aspect-[3/4]',
+    aspectClass: 'aspect-3-4',
   },
   {
     id: 'mg-5',
-    src: '/images/cafe/terrace-seating.jpg',
+    src: 'assets/images/cafe/terrace-seating.jpg',
     alt: 'Chicken steak in mushroom sauce with fries, buttered buns, and Thai papaya salad on a green Candies tray',
     title: 'Steak, Buns & Papaya Salad',
     subtitle: 'Signature Food · Classic Green Tray',
     category: 'food',
-    aspectClass: 'aspect-[4/3]',
+    aspectClass: 'aspect-4-3',
   },
   {
     id: 'mg-6',
-    src: '/images/cafe/bakery-counter.jpg',
+    src: 'assets/images/cafe/bakery-counter.jpg',
     alt: 'Self-service glass bakery counter beneath the red Candies script sign',
     title: 'The Red-Sign Bakery Counter',
     subtitle: 'Cafe Interior · Self-Service Line',
     category: 'interior',
-    aspectClass: 'aspect-[4/3]',
+    aspectClass: 'aspect-4-3',
   },
   {
     id: 'mg-7',
-    src: '/images/cafe/garden-walkway.jpg',
+    src: 'assets/images/cafe/garden-walkway.jpg',
     alt: 'Sun-dappled leafy courtyard walkway with hanging planters and vintage benches',
     title: 'Leafy Courtyard Walkway',
     subtitle: 'Terrace Views · Hanging Ferns',
     category: 'terrace',
-    aspectClass: 'aspect-[4/5]',
+    aspectClass: 'aspect-4-5',
   },
   {
     id: 'mg-8',
-    src: '/images/cafe/pastry-display.jpg',
+    src: 'assets/images/cafe/pastry-display.jpg',
     alt: 'Tiered glass pastry showcase stocked with tarts, puffs, quiches, and brownies',
     title: 'Tarts, Puffs & Savouries',
     subtitle: 'Signature Food · Baked Daily',
     category: 'food',
-    aspectClass: 'aspect-[4/3]',
+    aspectClass: 'aspect-4-3',
   },
   {
     id: 'mg-9',
-    src: '/images/cafe/jazz-counter.jpg',
+    src: 'assets/images/cafe/jazz-counter.jpg',
     alt: 'Jazz mural wall above the busy dessert display counter at Candies',
     title: 'Jazz Wall & Dessert Bar',
     subtitle: 'Cafe Interior · Bandra Soul',
     category: 'interior',
-    aspectClass: 'aspect-[4/5]',
+    aspectClass: 'aspect-4-5',
   },
   {
     id: 'mg-10',
-    src: '/images/cafe/plated-meal.jpg',
+    src: 'assets/images/cafe/plated-meal.jpg',
     alt: 'Eclectic cafe dining room with stained-glass lanterns, fairy lights, and vintage bistro tables',
     title: 'Vintage Dining Nooks',
     subtitle: 'Cafe Interior · Fairy Lights & Lanterns',
     category: 'interior',
-    aspectClass: 'aspect-[3/4]',
+    aspectClass: 'aspect-3-4',
   },
 ];
 
-export const INSTAGRAM_POSTS: InstagramPost[] = [
+export const INSTAGRAM_POSTS = [
   {
     id: 'ig-1',
-    image: '/images/cafe/decorated-cupcakes.jpg',
+    image: 'assets/images/cafe/decorated-cupcakes.jpg',
     alt: 'Fresh batch of colorful character cupcakes lined up at Candies Bandra',
     caption:
       'Morning frosting squad just landed at the Bandra Reclamation glass counter! Sharks, owls, and penguins ready from 8:30 AM. #CandiesBandra #BandraReclamation',
@@ -398,7 +338,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: 'ig-2',
-    image: '/images/cafe/terrace-seating.jpg',
+    image: 'assets/images/cafe/terrace-seating.jpg',
     alt: 'Chicken steak in mushroom sauce with soft buns and Thai papaya salad on a green Candies tray',
     caption:
       'Green tray classics: warm chicken steak in mushroom sauce, soft buttered buns, and chilled Thai papaya salad on our mosaic tables. #MumbaiCafes #CandiesCafe',
@@ -410,7 +350,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: 'ig-3',
-    image: '/images/cafe/petit-fours.jpg',
+    image: 'assets/images/cafe/petit-fours.jpg',
     alt: 'Strawberry glazed petit fours and cream rolls at the Candies bakery',
     caption:
       'Tiny bites of joy — strawberry petit fours and rolled cream sponges straight out of the kitchen before the evening rush hits. #BandraBakery',
@@ -422,7 +362,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: 'ig-4',
-    image: '/images/cafe/moroccan-lamps.jpg',
+    image: 'assets/images/cafe/moroccan-lamps.jpg',
     alt: 'Glowing Moroccan lanterns inside Candies Bandra seating room',
     caption:
       'When the sun dips over Bandra West and the stained-glass lanterns come alive. Grab a mushroom quiche and settle into your favourite corner. #BohemianMumbai',
@@ -434,7 +374,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: 'ig-5',
-    image: '/images/cafe/bakery-counter.jpg',
+    image: 'assets/images/cafe/bakery-counter.jpg',
     alt: 'Tiered glass display counter under the red Candies script sign',
     caption:
       'POV: You walked in for one Chicken Jungli sandwich and left with macaroni salad, two puffs, and a Basque burnt cheesecake. Every single time.',
@@ -446,7 +386,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: 'ig-6',
-    image: '/images/cafe/garden-walkway.jpg',
+    image: 'assets/images/cafe/garden-walkway.jpg',
     alt: 'Lush green hanging plants lining the courtyard walkway at Candies',
     caption:
       'Green planters, dappled sunlight, and the quiet hum of Bandra mornings. Doors open Tue–Sun from 8:30 AM. See you at Candies!',
@@ -458,36 +398,56 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
 ];
 
-export const LOADER_FOOD_IMAGES: LoaderFoodBadge[] = [
+export const LOADER_FOOD_IMAGES = [
   {
     id: 'lf-cupcake',
-    src: '/images/cafe/decorated-cupcakes.jpg',
+    src: 'assets/images/cafe/decorated-cupcakes.jpg',
     label: 'Decorated Cupcakes',
     ringColor: '#FC3845',
   },
   {
     id: 'lf-petit',
-    src: '/images/cafe/petit-fours.jpg',
+    src: 'assets/images/cafe/petit-fours.jpg',
     label: 'Strawberry Petit Fours',
     ringColor: '#E8D538',
   },
   {
     id: 'lf-plate',
-    src: '/images/cafe/terrace-seating.jpg',
+    src: 'assets/images/cafe/terrace-seating.jpg',
     label: 'Warm Global Bites',
     ringColor: '#FF717B',
   },
   {
     id: 'lf-pastry',
-    src: '/images/cafe/pastry-display.jpg',
+    src: 'assets/images/cafe/pastry-display.jpg',
     label: 'Flaky Quiches & Puffs',
     ringColor: '#F2F2F2',
   },
   {
     id: 'lf-counter',
-    src: '/images/cafe/bakery-counter.jpg',
+    src: 'assets/images/cafe/bakery-counter.jpg',
     label: 'Fresh Counter Bakes',
     ringColor: '#E8D538',
   },
 ];
 
+export const GIFT_BOX_OPTIONS = [
+  {
+    id: 'cupcake-6',
+    label: '6 Decorated Character Cupcakes',
+    price: '₹ 450',
+    desc: 'Assorted sharks, owls & chocolate fudge cupcakes boxed at Bandra Reclamation.',
+  },
+  {
+    id: 'bakery-classic',
+    label: 'Bandra Counter Gift Box',
+    price: '₹ 750',
+    desc: '2 Mushroom Quiches, 2 Chicken/Veg Puffs, 4 Petit Fours & 2 Sticky Brownies.',
+  },
+  {
+    id: 'voucher-1000',
+    label: 'Candies Terrace Treat Voucher',
+    price: '₹ 1,000',
+    desc: 'Redeemable at the Bandra Reclamation counter for coffee, sandwiches & desserts.',
+  },
+];

@@ -1,16 +1,4 @@
-import { MasonryCategory, MasonryGalleryItem, MenuCategoryId, MenuItem } from './cafe-data';
-
-export interface OpenStatus {
-  state: 'open' | 'closing-soon' | 'closed';
-  badgeLabel: 'OPEN NOW' | 'CLOSING SOON' | 'CLOSED';
-  tickerText: string;
-  shortLabel: string;
-  todayHours: string;
-  detailLabel: string;
-  istTimeFormatted: string;
-}
-
-function formatIstClock(istDate: Date): string {
+function formatIstClock(istDate) {
   const hours24 = istDate.getUTCHours();
   const minutes = istDate.getUTCMinutes();
   const period = hours24 >= 12 ? 'PM' : 'AM';
@@ -23,7 +11,7 @@ function formatIstClock(istDate: Date): string {
  * Computes Candies at Bandra Reclamation's live status in Mumbai IST (UTC+5:30).
  * Hours: Closed Mondays; Tue-Thu & Sun 08:30-22:00; Fri-Sat 08:30-22:30.
  */
-export function getMumbaiOpenStatus(now: Date = new Date()): OpenStatus {
+export function getMumbaiOpenStatus(now = new Date()) {
   const istMs = now.getTime() + 330 * 60 * 1000;
   const istDate = new Date(istMs);
   const day = istDate.getUTCDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
@@ -52,7 +40,7 @@ export function getMumbaiOpenStatus(now: Date = new Date()): OpenStatus {
     return {
       state: 'closed',
       badgeLabel: 'CLOSED',
-      tickerText: `OPENS TODAY AT 8:30 AM · FRESH BAKES & SANDWICHES · BANDRA RECLAMATION`,
+      tickerText: 'OPENS TODAY AT 8:30 AM · FRESH BAKES & SANDWICHES · BANDRA RECLAMATION',
       shortLabel: 'Opens today at 8:30 AM',
       todayHours,
       detailLabel: 'Opens today at 8:30 AM',
@@ -97,15 +85,8 @@ export function getMumbaiOpenStatus(now: Date = new Date()): OpenStatus {
   };
 }
 
-export function filterMenuItems(
-  items: MenuItem[],
-  options: {
-    category: MenuCategoryId | 'all';
-    vegOnly: boolean;
-    query: string;
-  }
-): MenuItem[] {
-  const normalizedQuery = options.query.trim().toLowerCase();
+export function filterMenuItems(items, options) {
+  const normalizedQuery = (options.query || '').trim().toLowerCase();
   return items.filter((item) => {
     if (options.category !== 'all' && item.category !== options.category) {
       return false;
@@ -120,59 +101,33 @@ export function filterMenuItems(
   });
 }
 
-export function filterGalleryItems(
-  items: MasonryGalleryItem[],
-  category: MasonryCategory
-): MasonryGalleryItem[] {
+export function filterGalleryItems(items, category) {
   if (category === 'all') return items;
   return items.filter((item) => item.category === category);
 }
 
-/**
- * Computes the next food badge index on each bounce impact for the loading animation.
- */
-export function getNextBouncingFoodIndex(currentIndex: number, totalCount: number): number {
+export function getNextBouncingFoodIndex(currentIndex, totalCount) {
   if (totalCount <= 0) return 0;
   return (currentIndex + 1) % totalCount;
 }
 
-export type CursorVariant = 'default' | 'pointer' | 'view' | 'text';
-
-export function resolveCursorVariant(input: {
-  isTextInput: boolean;
-  isMediaCard: boolean;
-  isInteractive: boolean;
-}): CursorVariant {
-  if (input.isTextInput) return 'text';
-  if (input.isMediaCard) return 'view';
-  if (input.isInteractive) return 'pointer';
+export function resolveCursorVariant({ isTextInput, isMediaCard, isInteractive }) {
+  if (isTextInput) return 'text';
+  if (isMediaCard) return 'view';
+  if (isInteractive) return 'pointer';
   return 'default';
 }
 
-export interface GiftBoxOrderInput {
-  senderName: string;
-  recipientName: string;
-  phone: string;
-  boxTier: 'cupcake-6' | 'bakery-classic' | 'voucher-1000';
-  note: string;
-}
+export function validateGiftBoxOrder(input) {
+  const errors = {};
 
-export interface ValidationResult {
-  valid: boolean;
-  errors: Partial<Record<keyof GiftBoxOrderInput, string>>;
-  referenceCode?: string;
-}
-
-export function validateGiftBoxOrder(input: GiftBoxOrderInput): ValidationResult {
-  const errors: Partial<Record<keyof GiftBoxOrderInput, string>> = {};
-
-  if (input.senderName.trim().length < 2) {
+  if (!input.senderName || input.senderName.trim().length < 2) {
     errors.senderName = 'Please enter your name (at least 2 characters).';
   }
-  if (input.recipientName.trim().length < 2) {
+  if (!input.recipientName || input.recipientName.trim().length < 2) {
     errors.recipientName = 'Please enter the recipient’s name.';
   }
-  const digits = input.phone.replace(/\D/g, '');
+  const digits = (input.phone || '').replace(/\D/g, '');
   if (digits.length < 10 || digits.length > 13) {
     errors.phone = 'Enter a valid 10-digit Indian mobile number.';
   }
@@ -187,4 +142,22 @@ export function validateGiftBoxOrder(input: GiftBoxOrderInput): ValidationResult
     errors: {},
     referenceCode: `CND-${hashBase}`,
   };
+}
+
+export function lerp(start, end, factor) {
+  return start + (end - start) * factor;
+}
+
+export function interpolateKeyframes(progress, stops, values) {
+  if (progress <= stops[0]) return values[0];
+  const last = stops.length - 1;
+  if (progress >= stops[last]) return values[last];
+  for (let i = 0; i < last; i += 1) {
+    if (progress >= stops[i] && progress <= stops[i + 1]) {
+      const span = stops[i + 1] - stops[i];
+      const localT = span === 0 ? 0 : (progress - stops[i]) / span;
+      return values[i] + (values[i + 1] - values[i]) * localT;
+    }
+  }
+  return values[last];
 }

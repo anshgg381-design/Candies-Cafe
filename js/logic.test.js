@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MASONRY_GALLERY_ITEMS, MENU_ITEMS } from './cafe-data';
+import { MASONRY_GALLERY_ITEMS, MENU_ITEMS } from './data.js';
 import {
   filterGalleryItems,
   filterMenuItems,
   getMumbaiOpenStatus,
   getNextBouncingFoodIndex,
+  interpolateKeyframes,
   resolveCursorVariant,
   validateGiftBoxOrder,
-} from './cafe-logic';
+} from './logic.js';
 
 test('getMumbaiOpenStatus returns open during Bandra afternoon hours', () => {
   const wedAfternoonUtc = new Date(Date.UTC(2026, 11, 9, 8, 30, 0));
@@ -70,6 +71,12 @@ test('resolveCursorVariant prioritizes text, then media view, then interactive p
   assert.equal(resolveCursorVariant({ isTextInput: false, isMediaCard: true, isInteractive: true }), 'view');
   assert.equal(resolveCursorVariant({ isTextInput: false, isMediaCard: false, isInteractive: true }), 'pointer');
   assert.equal(resolveCursorVariant({ isTextInput: false, isMediaCard: false, isInteractive: false }), 'default');
+});
+
+test('interpolateKeyframes clamps and interpolates multi-stop scroll motion cleanly', () => {
+  assert.equal(interpolateKeyframes(0, [0.1, 0.5, 0.9], [46, -24, -64]), 46);
+  assert.equal(interpolateKeyframes(0.5, [0.1, 0.5, 0.9], [46, -24, -64]), -24);
+  assert.equal(interpolateKeyframes(1, [0.1, 0.5, 0.9], [46, -24, -64]), -64);
 });
 
 test('validateGiftBoxOrder rejects empty inputs and accepts valid details', () => {
